@@ -1,0 +1,165 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.35), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.35), transparent 35%),
+    linear-gradient(135deg, #020617, #0f172a 55%, #111827);
+  color: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+main {
+  width: min(720px, 100%);
+  padding: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 32px;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(24px);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+h1 {
+  margin: 0 0 28px;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.08em;
+  background: linear-gradient(90deg, #67e8f9, #c084fc, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+input {
+  flex: 1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 18px 20px;
+  font-size: 1rem;
+  color: #fdfdfd;
+  background: rgba(129, 129, 132, 0.22);
+  outline: none;
+  transition: 0.25s ease;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input:focus {
+  border-color: #67e8f9;
+  box-shadow: 0 0 0 4px rgba(103, 232, 249, 0.16);
+}
+
+button {
+  border: none;
+  border-radius: 18px;
+  padding: 0 24px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #020617;
+  cursor: pointer;
+  background: linear-gradient(135deg, #67e8f9, #c084fc, #f9a8d4);
+  box-shadow: 0 14px 34px rgba(192, 132, 252, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(192, 132, 252, 0.5);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#results {
+  min-height: 170px;
+  border-radius: 26px;
+  padding: 28px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)),
+    rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  animation: fadeUp 0.4s ease;
+}
+
+#results:empty::before {
+  content: "Search for a word to reveal its meaning, pronunciation, synonyms, and audio.";
+  color: #94a3b8;
+  font-size: 1.05rem;
+}
+
+#results h2 {
+  margin: 0;
+  font-size: 2.4rem;
+  letter-spacing: -0.04em;
+  color: #e0f2fe;
+}
+
+#results h3 {
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: #c084fc;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+}
+
+#results p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+#results strong {
+  color: #f8fafc;
+}
+
+audio {
+  width: 100%;
+  margin: 18px 0;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.35));
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 28px;
+  }
+
+  form {
+    flex-direction: column;
+  }
+
+  button {
+    padding: 16px;
+  }
+}
